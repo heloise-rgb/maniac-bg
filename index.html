@@ -804,7 +804,7 @@ const REBUS=[
 const openRebus=(extra,after)=>openPaper('<p>Au dos de la petite assiette, trois petits dessins :</p><div class="rebus">'+REBUS.map(s=>`<canvas width="12" height="12" style="background:url(${s}) 0 0/100% 100%"></canvas>`).join('')+'</div>'+(extra||'')+'<p class="sig">B.</p>',false,after);
 
 /* ---------- les règles ---------- */
-function act(v,h,it){const w=sel,L=[];if(v==='parler'&&h.actor&&h.id!==w)talked.add(h.id);const s=(who,t,fx,d)=>L.push([who,t===undefined?(nope(who)||'Non, pas moi.'):t,fx,d]);
+function act(v,h,it){const w=sel,L=[];if(h.id==='amie'||w==='amie')st.amieTalk=true;if(v==='parler'&&h.actor&&h.id!==w)talked.add(h.id);const s=(who,t,fx,d)=>L.push([who,t===undefined?(nope(who)||'Non, pas moi.'):t,fx,d]);
  if(w==='amie'&&!st.minuit&&!h.go){s('amie','Zzz… Il est quelle heure ?');return talk(L)}
  if(w==='virgule'&&!h.go&&!h.actor){s('virgule',v==='prendre'?'Wouf ! (Virgule renifle, mais ne prend rien.)':'Wouf ?');return talk(L)}
  if(!it&&h.id==='versCuisine'&&act34(v,h,w,s)){if(L.length)talk(L);return}
@@ -1036,6 +1036,7 @@ function frame(t){
  if(Math.abs(a.x-a.tx)>.5&&t>stepT){SND.step();stepT=t+260}
  const dk=dark();if(dk!==lastDark){lastDark=dk;SND.dark(dk)}
  if(!modal.classList.contains('on'))SND.song(a.scene==='cour'?'pep':'none');
+ if(!queue.length)st.amieTalk=false;window.AMIE_AWAKE=!!(window.AMIE_UP||st.amieTalk);
  if(!cut&&st.huit&&!st.panne&&!queue.length&&Object.keys(A).every(id=>talked.has(id)))startPanne();
  if(cut&&!cut.final&&!queue.length)endCut();
  if(!cut&&busy&&Math.abs(a.x-a.tx)<.5){const b=busy;busy=null;act(b.v==='aller'&&!b.h.go&&!b.it?(b.h.id==='amie'&&(KIDS.includes(sel)||sel==='virgule')?'parler':'regarder'):b.v,b.h,b.it)}
@@ -1190,7 +1191,7 @@ function startVol(){busy=null;cut={scene:'hall',end:()=>talk([[sel,'Virgule a fi
 function startMinuit(){busy=null;A.paulo.x=A.paulo.tx=14;cut={scene:'tele',end:()=>talk([[sel,'Minuit ! Le panneau vert sous l’escalier s’est ouvert !']])};
  talk([['paulo','Regardez-moi, je suis en équilibre sur la bûche !',()=>{A.paulo.hop=performance.now();SND.boing()}],['paulo','Et hop, les aiguilles sur minuit !',()=>{gMin=24*60;st.minuit=true;updLine();for(let k=0;k<12;k++)SND.bell(k*1.3,.26)},3000],
   ['narr','DONG… DONG… DONG… Douze coups.',null,9000],['narr','Dans l’entrée, sous l’escalier : clic… clic… clic…',()=>{cut.scene='hall';st.panneau=true}],['narr','Le panneau vert s’entrouvre ! Derrière, une boîte avec un cadenas à quatre lettres.'],
-  ['narr','Au salon, Amie ouvre les yeux.',()=>{cut.scene='salon';window.AMIE_AWAKE=true}],['amie','Il est quelle heure ?']])}
+  ['narr','Au salon, Amie ouvre les yeux.',()=>{cut.scene='salon';window.AMIE_UP=true}],['amie','Il est quelle heure ?']])}
 function openCadenas(){SND.magic();paper.innerHTML='<p>Un cadenas à quatre lettres.</p><p><input id="code" maxlength="4" autocomplete="off" style="font:600 24px Pixelify Sans,sans-serif;letter-spacing:.3em;width:8em;text-transform:uppercase;padding:6px 10px" aria-describedby="err"></p><p id="err" aria-live="polite" style="min-height:1.4em;color:#9a2020;font-size:16px"></p><button id="ok">Essayer</button> <button id="close">Fermer</button>';modal.classList.add('on');const c=document.getElementById('code');c.focus();
  const tryIt=()=>{const v=(c.value||'').trim().toUpperCase();if(v.length!==4){document.getElementById('err').textContent='Il faut quatre lettres.';return}
   if(v!=='AMIE'){document.getElementById('err').textContent='Le cadenas ne s’ouvre pas.';SND.knock();return}
