@@ -101,7 +101,7 @@ legs(r,27,12,'#2b3550');r(12,29,2,10,'#222a40');shoes(r,39,'#111');}},
 
 {id:'quent',name:'Quent',tag:'Le blessé',desc:'Maillot de rugby sur le dos, bras dans le plâtre. Le plâtre est déjà couvert de signatures.',
 draw(r,b){const S=SK;head(r,0,S);
-r(6,2,8,3,'#5b3a22');r(5,3,1,4,'#5b3a22');r(14,3,1,4,'#5b3a22');r(6,5,2,1,'#5b3a22');
+r(6,3,8,2,'#5b3a22');r(6,5,1,2,'#8a6a50');r(13,5,1,2,'#8a6a50');r(7,1,6,2,'#5b3a22');r(9,0,4,1,'#5b3a22');r(12,0,1,2,'#7a5233');r(8,2,1,1,'#7a5233');
 eyes(r,0,S,b);mouth(r,0);r(12,10,2,1,'#e6b07f');
 for(let y=15;y<27;y++)r(5,y,10,1,((y-15)>>1)%2?'#151515':'#1e90ff');
 r(8,15,4,1,'#fff');
@@ -1041,7 +1041,7 @@ function frame(t){
  if(!queue.length)st.amieTalk=false;window.AMIE_AWAKE=!!(window.AMIE_UP||st.amieTalk);
  if(!cut&&st.huit&&!st.panne&&!queue.length&&Object.keys(A).every(id=>talked.has(id)))startPanne();
  if(cut&&!cut.final&&!queue.length)endCut();
- if(!cut&&busy&&Math.abs(a.x-a.tx)<.5){const b=busy;busy=null;act(b.v==='aller'&&!b.h.go&&!b.it?(b.h.id==='amie'&&(KIDS.includes(sel)||sel==='virgule')?'parler':'regarder'):b.v,b.h,b.it)}
+ if(!cut&&busy&&Math.abs(a.x-a.tx)<.5){const b=busy;busy=null;act(b.v==='aller'&&!b.h.go&&!b.it?(b.h.id==='amie'&&(KIDS.includes(sel)||sel==='virgule'||sel==='quent')?'parler':'regarder'):b.v,b.h,b.it)}
  if(queue.length&&t>qt)next();
  const sn=viewRoom();if(!cut)for(const id in A)if(A[id].scene===sn)seen.add(id);sc.clearRect(0,0,192,108);sc.drawImage(ROOMS[sn].cv,0,0);overlay(sn);
  const ids=Object.keys(A).filter(id=>A[id].scene===sn).sort((p,q)=>(A[p].foot||FOOT(sn))-(A[q].foot||FOOT(sn))||((p===sel)-(q===sel)));
@@ -1161,6 +1161,7 @@ function act34(v,h,w,s){const id=h.id;
   if(w==='nini'){SND.magic();flash=performance.now();st.lettres=true;s('nini','« À qui saura lire ses assiettes »… Et si je les prenais en photo au flash ?',()=>setTimeout(()=>openPaper('<p>Sur la photo, une lettre apparaît au centre de quatre assiettes :</p><div class="rebus">'+['A','M','I','E'].map(l=>`<span style="display:inline-flex;width:64px;height:64px;border-radius:50%;background:#f3f1ea;border:8px solid #2c5aa0;align-items:center;justify-content:center;font:700 28px Pixelify Sans,sans-serif;color:#1f3f7a">${l}</span>`).join('')+'</div><p class="sig">B.</p>'),600));return true}
   s(w,'Elles sont jolies, mais je ne vois rien d’écrit.');return true;
  case 'amie':
+  if(w==='quent'){s('amie','Reste tranquille.');return true}
   if(w==='virgule'){SND.woof();s('virgule','Wouf !');s('amie','Virgule ! Elle se met tout le temps entre mes jambes.');return true}
   if(v==='parler'&&KIDS.includes(w)){s('amie','Donne-moi un chocolat puisqu’ils sont là.');return true}
   if(!st.minuit)return false;
