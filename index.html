@@ -1038,7 +1038,7 @@ function frame(t){
  if(!modal.classList.contains('on'))SND.song(a.scene==='cour'?'pep':'none');
  if(!cut&&st.huit&&!st.panne&&!queue.length&&Object.keys(A).every(id=>talked.has(id)))startPanne();
  if(cut&&!cut.final&&!queue.length)endCut();
- if(!cut&&busy&&Math.abs(a.x-a.tx)<.5){const b=busy;busy=null;act(b.v==='aller'&&!b.h.go&&!b.it?(b.h.id==='amie'&&KIDS.includes(sel)?'parler':'regarder'):b.v,b.h,b.it)}
+ if(!cut&&busy&&Math.abs(a.x-a.tx)<.5){const b=busy;busy=null;act(b.v==='aller'&&!b.h.go&&!b.it?(b.h.id==='amie'&&(KIDS.includes(sel)||sel==='virgule')?'parler':'regarder'):b.v,b.h,b.it)}
  if(queue.length&&t>qt)next();
  const sn=viewRoom();if(!cut)for(const id in A)if(A[id].scene===sn)seen.add(id);sc.clearRect(0,0,192,108);sc.drawImage(ROOMS[sn].cv,0,0);overlay(sn);
  const ids=Object.keys(A).filter(id=>A[id].scene===sn).sort((p,q)=>(A[p].foot||FOOT(sn))-(A[q].foot||FOOT(sn))||((p===sel)-(q===sel)));
@@ -1158,6 +1158,7 @@ function act34(v,h,w,s){const id=h.id;
   if(w==='nini'){SND.magic();flash=performance.now();st.lettres=true;s('nini','« À qui saura lire ses assiettes »… Et si je les prenais en photo au flash ?',()=>setTimeout(()=>openPaper('<p>Sur la photo, une lettre apparaît au centre de quatre assiettes :</p><div class="rebus">'+['A','M','I','E'].map(l=>`<span style="display:inline-flex;width:64px;height:64px;border-radius:50%;background:#f3f1ea;border:8px solid #2c5aa0;align-items:center;justify-content:center;font:700 28px Pixelify Sans,sans-serif;color:#1f3f7a">${l}</span>`).join('')+'</div><p class="sig">B.</p>'),600));return true}
   s(w,'Elles sont jolies, mais je ne vois rien d’écrit.');return true;
  case 'amie':
+  if(w==='virgule'){SND.woof();s('virgule','Wouf !');s('amie','Virgule ! Elle se met tout le temps entre mes jambes.');return true}
   if(v==='parler'&&KIDS.includes(w)){s('amie','Donne-moi un chocolat puisqu’ils sont là.');return true}
   if(!st.minuit)return false;
   st.amieQ2++;s('amie','Il est quelle heure ?');s(w,'Minuit, Amie.');s('amie','Il est quelle heure ?');s(w,'Minuit !');s('amie','… Il est quelle heure ?');return true;
