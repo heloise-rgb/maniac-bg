@@ -291,7 +291,7 @@ const frameP=({R},x,y,w,h,inner)=>{R(x,y,w,h,'#2a1a10');R(x+1,y+1,w-2,h-2,inner|
  for(let k=1.42;k<=2.12;k+=0.01){const[x,y]=at(1,k,-6,1);R(Math.round(x)-1,Math.round(y),2,2,'#3a2416')}
  for(const[k,c,c2]of[[1.55,'#7a1e22','#5a1418'],[1.78,'#2c3e5a','#1e2c42'],[2.0,'#6a5a3a','#4a3e28']]){const[x,y]=at(.985,k,-6,1);const X=Math.round(x),Y=Math.round(y),h=Math.round(16*k),w=Math.round(4*k);R(X-1,Y,2,2,'#c9a54a');R(X-w,Y+2,w,h,c);R(X-w,Y+2,1,h,c2);R(X-w+1,Y+2,Math.max(1,w-3),2,c2)}
  {const[x,y]=at(.88,1.75,-6,1);const X=Math.round(x),Y=Math.round(y);R(X-3,Y-2,7,3,'#4a6a3a');R(X-2,Y-3,5,1,'#4a6a3a')}
- const chair=(k)=>{const D='#3a2214',k1=k+.13;for(const kk of[k,k1-.02])vplane(1,.96,kk,kk+.02,25,34,()=>D);vplane(1,.975,k,k1,6,25,(a,b)=>(a<.18||a>.82||b<.14||Math.abs(b-.5)<.1)?D:null);hplane(1,.72,.975,k,k1,25,(a)=>'#c9a45a');hplane(1,.72,.975,k,k1,26,()=>'#a8843a');for(const kk of[k,k1-.02])vplane(1,.72,kk,kk+.02,25,34,()=>D)};
+ const chair=(k)=>{const D='#3a2214',k1=k+.13;for(const kk of[k,k1-.02])vplane(1,.96,kk,kk+.02,25,34,()=>D);vplane(1,.975,k,k1,14,25,(a,b)=>(a<.18||a>.82||b<.2||Math.abs(b-.55)<.12)?D:null);hplane(1,.72,.975,k,k1,25,(a)=>'#c9a45a');hplane(1,.72,.975,k,k1,26,()=>'#a8843a');for(const kk of[k,k1-.02])vplane(1,.72,kk,kk+.02,25,34,()=>D)};
  chair(1.38);
  for(let k=1.55;k<=1.95;k+=0.004){for(let L=.84;L<=.985;L+=.004){const[x,y]=at(L,k,23,1);R(Math.round(x),Math.round(y),1,1,'#d4ab72')}const[x2,y2]=at(.84,k,23,1);R(Math.round(x2),Math.round(y2),1,Math.max(2,Math.round(k*1.6)),'#a87e4a')}
  for(const k of[1.58,1.92])for(const L of[.86]){const[x,y]=at(L,k,23,1),[,yf]=at(L,k,34,1);R(Math.round(x),Math.round(y),Math.max(1,Math.round(k)),Math.round(yf-y),'#a87e4a')}
@@ -841,7 +841,7 @@ function act(v,h,it){const w=sel,L=[];if(h.id==='amie'||w==='amie')st.amieTalk=t
  case 'assiettes':s(w,'Des assiettes bleues, comme partout dans la maison.');break;
  case 'carte':
   if(!st.light){s(w,'Il fait trop noir pour voir ce qui est tombé.');break}
-  if(!st.balaye){s(w,w==='drine'?'Des morceaux partout… Il faudrait un balai. Je sais pas où il est… Peut-être que Mamabé sait ?':'Il y a des morceaux d’assiette partout. Il faudrait un balai.');break}
+  if(!st.balaye){s(w,w==='drine'?'Des morceaux partout… Il faudrait un balai. Je sais pas où il est… Peut-être que Mamabé sait ? Mais elle ne s’arrête que pour les petits…':'Il y a des morceaux d’assiette partout. Il faudrait un balai.');break}
   if(w!=='drine'){s(w,{nini:'Rien que des morceaux… Drine tombe toujours sur les trucs par hasard, elle.',zou:'Bah c’est évident qu’il n’y a rien d’autre que des morceaux.',loulou:'C’est quoi ce tas ? Pourquoi c’est bleu ? Drine, elle trouve tout sans chercher.',paulo:'Je préfère qu’on me regarde, moi, plutôt que ce tas.',polka:'Un tas de morceaux… est-ce encore une assiette ? Drine, elle, voit toujours ce qui traîne.',romanette:'Oh la flemme de fouiller là-dedans.',quent:'Avec un bras dans le plâtre ? Demande à Drine.',melik:'J’ai balayé, moi ! Drine, elle trouve toujours les trucs.',touch:'Je lis, là. Drine trouvera bien.'}[w]);break}
   st.carte=true;inv.push('carte');renderInv();SND.pick();s('drine','Oh, il y a un papier dans le tas. Je sais pas… Peut-être que c’est important ?');s('narr','(Regarde le papier dans l’inventaire : verbe « Regarder », puis clique dessus.)');break;
  case 'commode':
@@ -941,7 +941,7 @@ function act(v,h,it){const w=sel,L=[];if(h.id==='amie'||w==='amie')st.amieTalk=t
   else if(v==='prendre')s(w,'Elle grogne doucement. Mieux vaut la laisser dormir.');
   else s(w,'Virgule dort dans sa soubik.');break;
  case 'amie':{const h=Math.floor(gMin/60)%24;st.amieQ++;s('amie','Hmm… Il est quelle heure ?');s(w,`Il est ${h} h, Amie.`);s('amie','Ah… Et il est quelle heure ?');if(st.amieQ>1)s('narr','(Amie se rendort.)');break}
- case 'mum':if(KIDS.includes(w)){s(w,'Mamabé !');s('mum','Oh mon petit pouchin !!');if(st.plate&&!st.balaiSu){s(w,'Mamabé, il est où le balai ?');s('mum','Au fond de la cuisine, mon petit pouchin !',()=>{st.balaiSu=true})}}else{s(w,['drine','polka'].includes(w)?'Mamabé ?':'Mum ?',()=>{moveMum(true)});s(w,'… Elle a disparu !')}break;
+ case 'mum':if(KIDS.includes(w)){s(w,'Mamabé !');s('mum','Oh mon petit pouchin !!');if(st.plate&&!st.balaiSu){s(w,'Mamabé, il est où le balai ?');s('mum','Au fond de la cuisine, mon petit pouchin !',()=>{st.balaiSu=true})}}else{s(w,['drine','polka'].includes(w)?'Mamabé ?':'Mum ?',()=>{moveMum(true)});s(w,'… Elle a disparu !');if(st.plate&&!st.balaiSu)s(w,'Mamabé ne s’arrête jamais pour les grands… Un enfant aurait plus de chance de lui demander où est le balai.')}break;
  case 'juju':s('juju',v==='parler'?'Maman ! On veut maman !':'Les Juju. Deux toutes petites blondes, rarement là où on les attend.');if(v==='parler'&&w==='polka')s('polka','Mes chéries… on pleure parce qu’on est triste, ou on est triste parce qu’on pleure ?');break;
  default:s(w,nope(w)||'Rien à faire ici.')}
  if(h.actor&&v==='parler'&&!st.huit&&Object.keys(A).every(x=>talked.has(x)))s(h.id==='virgule'?w:h.id,'Bon, il fait froid : on rentre dans la maison ?');
