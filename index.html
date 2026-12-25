@@ -291,13 +291,12 @@ const frameP=({R},x,y,w,h,inner)=>{R(x,y,w,h,'#2a1a10');R(x+1,y+1,w-2,h-2,inner|
  for(let k=1.42;k<=2.12;k+=0.01){const[x,y]=at(1,k,-6,1);R(Math.round(x)-1,Math.round(y),2,2,'#3a2416')}
  for(const[k,c,c2]of[[1.55,'#7a1e22','#5a1418'],[1.78,'#2c3e5a','#1e2c42'],[2.0,'#6a5a3a','#4a3e28']]){const[x,y]=at(.985,k,-6,1);const X=Math.round(x),Y=Math.round(y),h=Math.round(16*k),w=Math.round(4*k);R(X-1,Y,2,2,'#c9a54a');R(X-w,Y+2,w,h,c);R(X-w,Y+2,1,h,c2);R(X-w+1,Y+2,Math.max(1,w-3),2,c2)}
  {const[x,y]=at(.88,1.75,-6,1);const X=Math.round(x),Y=Math.round(y);R(X-3,Y-2,7,3,'#4a6a3a');R(X-2,Y-3,5,1,'#4a6a3a')}
- const chair=(k)=>{const[cx0,cy0]=at(.8,k,34,1);const cx=Math.round(cx0),cy=Math.round(cy0),s=k/1.9;const W=Math.round(11*s),H=Math.round(20*s),B=Math.round(14*s);
-  R(cx-1,cy-H,2,H,'#3a2416');R(cx+W-1,cy-H,2,H,'#3a2416');R(cx-1,cy-Math.round(12*s),W+1,Math.max(2,Math.round(3*s)),'#b89a5a');R(cx+W-1,cy-H-B,2,B,'#3a2416');R(cx+W-1-Math.round(9*s),cy-H-B+2,Math.round(9*s)+1,1,'#3a2416');R(cx+W-1-Math.round(9*s),cy-H-B+5,Math.round(9*s)+1,1,'#3a2416')};
- chair(1.36);
+ const chair=(k)=>{const D='#3a2214',k1=k+.13;for(const kk of[k,k1-.02])vplane(1,.96,kk,kk+.02,25,34,()=>D);vplane(1,.975,k,k1,6,25,(a,b)=>(a<.18||a>.82||b<.14||Math.abs(b-.5)<.1)?D:null);hplane(1,.72,.975,k,k1,25,(a)=>'#c9a45a');hplane(1,.72,.975,k,k1,26,()=>'#a8843a');for(const kk of[k,k1-.02])vplane(1,.72,kk,kk+.02,25,34,()=>D)};
+ chair(1.38);
  for(let k=1.55;k<=1.95;k+=0.004){for(let L=.84;L<=.985;L+=.004){const[x,y]=at(L,k,23,1);R(Math.round(x),Math.round(y),1,1,'#d4ab72')}const[x2,y2]=at(.84,k,23,1);R(Math.round(x2),Math.round(y2),1,Math.max(2,Math.round(k*1.6)),'#a87e4a')}
  for(const k of[1.58,1.92])for(const L of[.86]){const[x,y]=at(L,k,23,1),[,yf]=at(L,k,34,1);R(Math.round(x),Math.round(y),Math.max(1,Math.round(k)),Math.round(yf-y),'#a87e4a')}
  {const[x,y]=at(.9,1.68,23,1);R(Math.round(x)-3,Math.round(y)-3,6,3,'#c9a54a');const[x3,y3]=at(.92,1.84,23,1);R(Math.round(x3)-2,Math.round(y3)-4,5,4,'#2c5aa0')}
- chair(2.2);
+ chair(2.0);
  /* personnages */
  
 }
@@ -719,7 +718,7 @@ const HOT={
  cour:[
   {id:'porte',name:'porte d’entrée',r:[60,48,20,42],wx:70,go:['hall',96]},
   {id:'magnolia',name:'magnolia',r:[140,26,52,66],wx:138},
-  {id:'fenetreC',name:'fenêtre allumée',r:[4,52,26,34],wx:20},
+  {id:'fenetreC',name:'fenêtre allumée',r:[0,55,30,31],wx:20},
   {id:'vigne',name:'vigne vierge',r:[0,14,144,34],wx:80}],
  hall:[
   {id:'assiette',name:'assiette bleue',r:[109,9,9,9],wx:112,cond:()=>!st.plate},
@@ -727,10 +726,10 @@ const HOT={
   {id:'carte',name:'morceaux d’assiette',r:[96,94,34,12],wx:114,cond:()=>st.plate&&!st.carte},
   {id:'commode',name:'commode',r:[30,62,34,46],wx:40},
   {id:'boule',name:'boule en laiton',r:[87,44,8,10],wx:90},
-  {id:'wc',name:'porte des toilettes',r:[100,45,20,30],wx:110},
+  {id:'wc',name:'porte des toilettes',r:[102,46,16,28],wx:110},
   {id:'manteaux',name:'porte-manteaux',r:[134,26,28,36],wx:150},
   {id:'tablebasse',name:'table basse',r:[137,75,20,18],wx:140},
-  {id:'escalier',name:'escalier',r:[64,16,30,58],wx:78},
+  {id:'escalier',name:'escalier',r:[66,26,28,48],wx:78},
   {id:'soubik',name:'soubik',r:[52,98,28,8],wx:70},
   {id:'versTele',name:'salon télé',r:[4,22,24,86],wx:24,go:['tele',100]},
   {id:'versSalon',name:'salon',r:[166,22,24,84],wx:170,go:['salon',96]},
@@ -741,9 +740,9 @@ const HOT={
   {id:'petite',name:'petite assiette bleue',r:[79,58,7,7],wx:84,cond:()=>st.vuPetite&&!st.petite},
   {id:'prise',name:'prise de la guirlande',r:[100,62,8,9],wx:104},
   {id:'portrait',name:'portrait de Babbo',r:[150,0,30,52],wx:156},
-  {id:'miroir',name:'miroir',r:[94,26,16,22],wx:104},
+  {id:'miroir',name:'miroir',r:[93,26,17,22],wx:104},
   {id:'sapin',name:'sapin',r:[76,26,18,40],wx:86},
-  {id:'horloge',name:'horloge comtoise',r:[0,10,16,92],wx:30},
+  {id:'horloge',name:'horloge comtoise',r:[0,12,13,88],wx:30},
   {id:'tele',name:'télé',r:[48,46,30,20],wx:62},
   {id:'fenetreT',name:'fenêtre',r:[44,8,34,36],wx:60},
   {id:'plaque',name:'blason',r:[116,8,12,14],wx:120},
@@ -751,38 +750,38 @@ const HOT={
   {id:'sortieT',name:'entrée',r:[50,102,92,6],wx:96,go:['hall',28]}],
  salon:[
   {id:'poinsettia',name:'poinsettia',r:[124,76,20,22],wx:118},
-  {id:'canape',name:'canapé',r:[150,52,42,48],wx:120},
+  {id:'canape',name:'canapé',r:[145,52,47,46],wx:120},
   {id:'fenetreS',name:'grande fenêtre',r:[0,0,22,70],wx:32},
   {id:'lampe',name:'lampe',r:[136,16,20,40],wx:118},
   {id:'disques',name:'bibliothèque de disques',r:[58,18,14,32],wx:64},
   {id:'sortieS',name:'entrée',r:[78,26,20,48],wx:88,go:['hall',166]},
   {id:'sortieS2',name:'entrée',r:[30,102,80,6],wx:88,go:['hall',166]}],
  sam:[
-  {id:'versHall',name:'entrée',r:[66,26,20,48],wx:76,go:['hall',132]},
+  {id:'versHall',name:'entrée',r:[67,27,18,40],wx:76,go:['hall',132]},
   {id:'versCuisine',name:'cuisine',r:[143,30,18,66],wx:152,go:['cuisine',146]},
-  {id:'vaisselier',name:'vaisselier',r:[0,0,24,108],wx:34},
-  {id:'photos',name:'photos de famille',r:[24,4,30,60],wx:40},
+  {id:'vaisselier',name:'vaisselier',r:[0,0,20,108],wx:34},
+  {id:'photos',name:'photos de famille',r:[21,5,30,51],wx:40},
   {id:'blasonS',name:'blason',r:[164,0,28,34],wx:158},
   {id:'cheminee',name:'cheminée',r:[164,36,28,72],wx:158},
   {id:'liege',name:'tableau de liège',r:[108,38,16,11],wx:116},
   {id:'lustre',name:'lustre',r:[72,0,20,20],wx:82},
   {id:'nappe',name:'table',r:[50,66,90,42],wx:96}],
  fond:[
-  {id:'balai',name:'balai',r:[122,26,8,50],wx:118,cond:()=>st.balaiSu&&!inv.includes('balai')&&!st.balaye},
+  {id:'balai',name:'balai',r:[122,30,8,47],wx:118,cond:()=>st.balaiSu&&!inv.includes('balai')&&!st.balaye},
   {id:'chemineeB',name:'cheminée',r:[64,18,60,56],wx:96},
   {id:'pichets',name:'pichets en étain',r:[66,10,56,10],wx:96},
-  {id:'chaises',name:'chaises empilées',r:[14,50,34,40],wx:34},
+  {id:'chaises',name:'chaises empilées',r:[34,52,23,52],wx:34},
   {id:'etageres',name:'étagères',r:[50,22,16,40],wx:56},
-  {id:'microondes',name:'micro-ondes',r:[148,40,12,12],wx:144},
-  {id:'fenetreF',name:'fenêtre',r:[156,4,30,50],wx:148},
-  {id:'cuisiniere',name:'cuisinière',r:[164,56,28,52],wx:150},
+  {id:'microondes',name:'micro-ondes',r:[145,36,11,14],wx:144},
+  {id:'fenetreF',name:'fenêtre',r:[161,4,31,56],wx:148},
+  {id:'cuisiniere',name:'cuisinière',r:[180,58,12,50],wx:150},
   {id:'retourK',name:'cuisine (vers le frigo)',r:[20,100,152,8],wx:96,go:['cuisine',150]}],
  cuisine:[
-  {id:'four',name:'four',r:[18,50,34,46],wx:40},
+  {id:'four',name:'four',r:[18,50,31,46],wx:40},
   {id:'frigo',name:'frigo',r:[152,6,16,78],wx:158},
   {id:'buffet',name:'buffet vitré',r:[168,0,24,108],wx:166},
   {id:'evier',name:'évier',r:[52,36,40,34],wx:72},
-  {id:'porteJ',name:'porte du jardin',r:[94,20,18,54],wx:104},
+  {id:'porteJ',name:'porte du jardin',r:[95,21,17,46],wx:104},
   {id:'oranges',name:'corbeille d’oranges',r:[86,80,20,10],wx:96},
   {id:'compteur',name:'compteur électrique',r:[113,28,11,16],wx:146},
   {id:'versFond',name:'fond de la cuisine',r:[30,100,110,8],wx:150,go:['fond',96]},
@@ -790,7 +789,11 @@ const HOT={
 };
 const FOOT=s=>ROOMS[s].foot;
 const actorHot=s=>Object.entries(A).filter(([id,a])=>a.scene===s&&id!==sel).map(([id,a])=>{const f=a.foot||FOOT(s);const h=id==='virgule'?16:id==='juju'?24:40;return{id,name:NAMES[id],r:[a.x-9,f-h,18,h],wx:a.fixed?a.x+(a.x>96?-16:16):a.x+(a.x>96?-14:14),actor:true}});
-const hotsAt=(x,y)=>{const s=roomOf();const h=HOT[s].filter(o=>!o.cond||o.cond());const big=o=>o.r[2]*o.r[3]>1200;const list=[...h.filter(o=>!o.go&&!big(o)),...actorHot(s),...h.filter(o=>!o.go&&big(o)),...h.filter(o=>o.go)];return list.find(o=>x>=o.r[0]&&x<o.r[0]+o.r[2]&&y>=o.r[1]&&y<o.r[1]+o.r[3])};
+const actorAt=(s,x,y)=>{const ids=Object.keys(A).filter(id=>A[id].scene===s&&id!==sel).sort((p,q)=>(A[q].foot||FOOT(s))-(A[p].foot||FOOT(s)));
+ for(const id of ids){const o=A[id];let lx=Math.floor(x)-(Math.round(o.x)-10);const ly=Math.floor(y)-((o.foot||FOOT(s))-44);if(lx<0||lx>19||ly<0||ly>43)continue;
+  const f=id==='virgule'?-o.face:o.face;if(f<0)lx=19-lx;const px=drawActor(id,false).getContext('2d').getImageData(lx,ly,1,1).data;if(px[3]>0)return actorHot(s).find(h=>h.id===id)}
+ return null};
+const hotsAt=(x,y)=>{const s=roomOf();const ac=actorAt(s,x,y);if(ac)return ac;const h=HOT[s].filter(o=>!o.cond||o.cond());const area=o=>o.r[2]*o.r[3];const list=[...h.filter(o=>!o.go).sort((p,q)=>area(p)-area(q)),...h.filter(o=>o.go)];return list.find(o=>x>=o.r[0]&&x<o.r[0]+o.r[2]&&y>=o.r[1]&&y<o.r[1]+o.r[3])};
 
 /* ---------- dialogues ---------- */
 const sayEl=document.getElementById('say');let queue=[],qt=0;
