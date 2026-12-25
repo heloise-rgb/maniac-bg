@@ -267,8 +267,8 @@ const frameP=({R},x,y,w,h,inner)=>{R(x,y,w,h,'#2a1a10');R(x+1,y+1,w-2,h-2,inner|
  R(89,47,5,5,'#d8c070');R(90,46,3,1,'#d8c070');P(90,48,'#fff6c8');R(90,52,3,1,'#8a6a1a');
  for(let i=0;i<30;i++)P(91+i*0.2,46-i*1,'#1e120a');
  /* dessous de l'escalier en boiserie sombre, porte des toilettes */
- R(94,40,34,34,'#1c1612');for(let xx=94;xx<126;xx++){const top=40-Math.round((xx-94)*0.3);R(xx,top,1,40-top,'#1c1612')}
- R(102,46,16,28,'#241c16');R(103,47,14,26,'#2a2018');R(105,50,10,9,'#1e1712');R(105,62,10,9,'#1e1712');P(104,60,'#c9a54a');
+ R(94,40,34,34,'#22503a');for(let xx=94;xx<126;xx++){const top=40-Math.round((xx-94)*0.3);R(xx,top,1,40-top,'#22503a')}
+ R(102,46,16,28,'#173826');R(103,47,14,26,'#2b6448');R(105,50,10,9,'#235740');R(105,62,10,9,'#235740');P(104,60,'#c9a54a');
  /* chaise d'enfant paillée, contre le mur du fond */
  R(116,60,1,14,'#3a2416');R(123,60,1,14,'#3a2416');R(116,62,8,1,'#3a2416');R(116,66,8,3,'#b89a5a');R(117,69,1,5,'#3a2416');R(122,69,1,5,'#3a2416');
  /* tableaux, applique */
@@ -279,6 +279,7 @@ const frameP=({R},x,y,w,h,inner)=>{R(x,y,w,h,'#2a1a10');R(x+1,y+1,w-2,h-2,inner|
  vplane(-1,1,1.45,2.05,-16,0,(a,b)=>(a<.06||a>.94||b<.08||b>.92)?'#3a2416':(Math.abs(a-.5)<.03?'#3a2416':(a>.62&&a<.75&&b>.3?'#2a2a3a':(a>.2&&a<.32&&b>.35?'#c9a54a':'#7a1e22'))));
  vplane(-1,.82,1.35,2.25,16,34,(a,b)=>(b<.06)?'#5a3a24':((Math.abs(b-.4)<.03||Math.abs(b-.72)<.03)?'#2a1a10':((Math.abs(b-.56)<.05||Math.abs(b-.86)<.05)&&Math.abs(a-.5)<.012?'#c9a54a':'#3a2416')));
  hplane(-1,.82,1,1.35,2.25,16,()=>'#5a3a24');
+ {const k=2.25,x0=Math.round(96-HW*k),x1=Math.round(96-.82*HW*k),y0=Math.round(40+16*k);for(let x=x0;x<x1;x++)R(x,y0,1,108-y0,(x===x0||x===x1-1)?'#2a1a10':'#33200f');R(x0,y0,x1-x0,1,'#5a3a24');R(x0,Math.round(40+(16+18*.4)*k),x1-x0,1,'#2a1a10');R(x0,Math.round(40+(16+18*.72)*k),x1-x0,1,'#2a1a10')}
  /* objets sur la commode (plus gros quand ils sont près) */
  const at=(L,k,v,sd=-1)=>[96+sd*L*HW*k,40+v*k];
  {const[cx,cy]=at(.9,1.6,16);R(cx-3,cy-14,2,14,'#b8b8b8');R(cx-4,cy-16,4,2,'#d8d8d8');R(cx-5,cy-2,6,2,'#9a9a9a');R(cx-3,cy-19,2,3,'#e8e4d0')}
@@ -286,9 +287,17 @@ const frameP=({R},x,y,w,h,inner)=>{R(x,y,w,h,'#2a1a10');R(x+1,y+1,w-2,h-2,inner|
  {const[cx,cy]=at(.9,2.0,16);R(cx-7,cy-12,14,12,'#f0f0f0');R(cx-7,cy-12,14,1,'#2c5aa0');R(cx-2,cy-8,5,4,'#2c5aa0');
   const leaves=[[-14,-40,7,5],[-2,-46,8,6],[10,-38,7,5],[-10,-28,8,5],[6,-26,8,5],[-18,-20,6,4],[14,-18,6,4],[0,-34,6,5]];
   for(const[ox,oy,rx,ry]of leaves){for(let yy=-ry;yy<=ry;yy++)for(let xx=-rx;xx<=rx;xx++)if(xx*xx/(rx*rx)+yy*yy/(ry*ry)<=1&&!((xx+yy*2)%5===0&&Math.abs(xx)>2))P(cx+ox+xx,cy+oy+yy,(xx<0)?'#2f6b3a':'#3f8a4a');for(let t=0;t<Math.abs(oy)-6;t+=1)P(cx+Math.round(ox*t/Math.abs(oy)),cy-12-t*0+(-t),'#2a5a30')}}
- /* mur de droite : chaise paillée au plaid et petite table ronde */
- {const[cx,cy]=at(.8,1.9,34,1);R(cx-1,cy-20,2,20,'#3a2416');R(cx+10,cy-20,2,20,'#3a2416');R(cx-1,cy-12,13,3,'#b89a5a');R(cx,cy-16,10,5,'#8aa0c0');R(cx-1,cy-32,2,14,'#3a2416');R(cx-1,cy-30,10,1,'#3a2416')}
- {const[cx,cy]=at(.8,1.45,34,1);R(cx-7,cy-22,14,2,'#3a2416');R(cx-1,cy-20,2,20,'#3a2416');R(cx-4,cy-30,8,8,'#f0f0f0');R(cx-2,cy-28,4,3,'#2c5aa0');R(cx-3,cy-38,6,8,'#2f6b3a')}
+ /* mur de droite : porte-manteaux au mur, chaises et table basse */
+ for(let k=1.42;k<=2.12;k+=0.01){const[x,y]=at(1,k,-6,1);R(Math.round(x)-1,Math.round(y),2,2,'#3a2416')}
+ for(const[k,c,c2]of[[1.55,'#7a1e22','#5a1418'],[1.78,'#2c3e5a','#1e2c42'],[2.0,'#6a5a3a','#4a3e28']]){const[x,y]=at(.985,k,-6,1);const X=Math.round(x),Y=Math.round(y),h=Math.round(16*k),w=Math.round(4*k);R(X-1,Y,2,2,'#c9a54a');R(X-w,Y+2,w,h,c);R(X-w,Y+2,1,h,c2);R(X-w+1,Y+2,Math.max(1,w-3),2,c2)}
+ {const[x,y]=at(.88,1.75,-6,1);const X=Math.round(x),Y=Math.round(y);R(X-3,Y-2,7,3,'#4a6a3a');R(X-2,Y-3,5,1,'#4a6a3a')}
+ const chair=(k)=>{const[cx0,cy0]=at(.8,k,34,1);const cx=Math.round(cx0),cy=Math.round(cy0),s=k/1.9;const W=Math.round(11*s),H=Math.round(20*s),B=Math.round(14*s);
+  R(cx-1,cy-H,2,H,'#3a2416');R(cx+W-1,cy-H,2,H,'#3a2416');R(cx-1,cy-Math.round(12*s),W+1,Math.max(2,Math.round(3*s)),'#b89a5a');R(cx+W-1,cy-H-B,2,B,'#3a2416');R(cx+W-1-Math.round(9*s),cy-H-B+2,Math.round(9*s)+1,1,'#3a2416');R(cx+W-1-Math.round(9*s),cy-H-B+5,Math.round(9*s)+1,1,'#3a2416')};
+ chair(1.36);
+ for(let k=1.55;k<=1.95;k+=0.004){for(let L=.84;L<=.985;L+=.004){const[x,y]=at(L,k,23,1);R(Math.round(x),Math.round(y),1,1,'#d4ab72')}const[x2,y2]=at(.84,k,23,1);R(Math.round(x2),Math.round(y2),1,Math.max(2,Math.round(k*1.6)),'#a87e4a')}
+ for(const k of[1.58,1.92])for(const L of[.86]){const[x,y]=at(L,k,23,1),[,yf]=at(L,k,34,1);R(Math.round(x),Math.round(y),Math.max(1,Math.round(k)),Math.round(yf-y),'#a87e4a')}
+ {const[x,y]=at(.9,1.68,23,1);R(Math.round(x)-3,Math.round(y)-3,6,3,'#c9a54a');const[x3,y3]=at(.92,1.84,23,1);R(Math.round(x3)-2,Math.round(y3)-4,5,4,'#2c5aa0')}
+ chair(2.2);
  /* personnages */
  
 }
@@ -719,6 +728,8 @@ const HOT={
   {id:'commode',name:'commode',r:[30,62,34,46],wx:40},
   {id:'boule',name:'boule en laiton',r:[87,44,8,10],wx:90},
   {id:'wc',name:'porte des toilettes',r:[100,45,20,30],wx:110},
+  {id:'manteaux',name:'porte-manteaux',r:[134,26,28,36],wx:150},
+  {id:'tablebasse',name:'table basse',r:[137,75,20,18],wx:140},
   {id:'escalier',name:'escalier',r:[64,16,30,58],wx:78},
   {id:'soubik',name:'soubik',r:[52,98,28,8],wx:70},
   {id:'versTele',name:'salon télé',r:[4,22,24,86],wx:24,go:['tele',100]},
@@ -730,7 +741,8 @@ const HOT={
   {id:'petite',name:'petite assiette bleue',r:[79,58,7,7],wx:84,cond:()=>st.vuPetite&&!st.petite},
   {id:'prise',name:'prise de la guirlande',r:[100,62,8,9],wx:104},
   {id:'portrait',name:'portrait de Babbo',r:[150,0,30,52],wx:156},
-  {id:'sapin',name:'sapin',r:[76,26,26,42],wx:86},
+  {id:'miroir',name:'miroir',r:[94,26,16,22],wx:104},
+  {id:'sapin',name:'sapin',r:[76,26,18,40],wx:86},
   {id:'horloge',name:'horloge comtoise',r:[0,10,16,92],wx:30},
   {id:'tele',name:'télé',r:[48,46,30,20],wx:62},
   {id:'fenetreT',name:'fenêtre',r:[44,8,34,36],wx:60},
@@ -806,7 +818,7 @@ const REBUS=[
 const openRebus=(extra,after)=>openPaper('<p>Au dos de la petite assiette, trois petits dessins :</p><div class="rebus">'+REBUS.map(s=>`<canvas width="12" height="12" style="background:url(${s}) 0 0/100% 100%"></canvas>`).join('')+'</div>'+(extra||'')+'<p class="sig">B.</p>',false,after);
 
 /* ---------- les règles ---------- */
-function act(v,h,it){const w=sel,L=[];if(h.id==='amie'||w==='amie')st.amieTalk=true;if(v==='parler'&&h.actor&&h.id!==w)talked.add(h.id);const s=(who,t,fx,d)=>L.push([who,t===undefined?(nope(who)||'Non, pas moi.'):t,fx,d]);
+function act(v,h,it){const w=sel,L=[];if(h.id==='amie'||w==='amie')st.amieTalk=true;if(v==='parler'&&h.actor&&h.id!==w){talked.add(h.id);talked.add(w)}const s=(who,t,fx,d)=>L.push([who,t===undefined?(nope(who)||'Non, pas moi.'):t,fx,d]);
  if(w==='amie'&&!st.minuit&&!h.go){s('amie','Zzz… Il est quelle heure ?');return talk(L)}
  if(w==='virgule'&&!h.go&&!h.actor){s('virgule',v==='prendre'?'Wouf ! (Virgule renifle, mais ne prend rien.)':'Wouf ?');return talk(L)}
  if(!it&&h.id==='versCuisine'&&act34(v,h,w,s)){if(L.length)talk(L);return}
@@ -900,7 +912,7 @@ function act(v,h,it){const w=sel,L=[];if(h.id==='amie'||w==='amie')st.amieTalk=t
  /* personnages */
  case 'paulo':
   if(st.plate){s('paulo','Tu m’as vu ? J’étais trop beau.');break}
-  if(!st.panne){if(w==='nini'){s('paulo','Nini ! Tu me prends en photo ? Regarde ce que je sais faire !');s('nini','Attends, je suis pas prête… Je m’échauffe !')}else{s('paulo','Tu me prends en photo ? Regarde ce que je sais faire !');s(w,{zou:'Bah c’est évident que j’ai pas d’appareil. Nini en a un.',drine:'Je sais pas… Peut-être que Nini peut ?',loulou:'Pourquoi t’as besoin d’une photo ?',polka:'Une photo, est-ce garder un instant ou le perdre ? … Demande à Nini.',romanette:'Oh la flemme. Nini a un appareil.',quent:'Avec un bras ? Demande à Nini.',melik:'Nini elle a un appareil, comme dans mon histoire…',touch:'Je lis. Demande à Nini.'}[w]||'Demande à Nini, elle a un appareil.')}break}
+  if(!st.panne){if(w==='nini'){s('paulo','Nini ! Tu me prends en photo ? Regarde ce que je sais faire !');s('nini','Déso, pour toute demande de shooting il faut passer par mon insta pro.')}else{s('paulo','Tu me prends en photo ? Regarde ce que je sais faire !');s(w,{zou:'Bah c’est évident que j’ai pas d’appareil. Nini en a un.',drine:'Je sais pas… Peut-être que Nini peut ?',loulou:'Pourquoi t’as besoin d’une photo ?',polka:'Une photo, est-ce garder un instant ou le perdre ? … Demande à Nini.',romanette:'Oh la flemme. Nini a un appareil.',quent:'Avec un bras ? Demande à Nini.',melik:'Nini elle a un appareil, comme dans mon histoire…',touch:'Je lis. Demande à Nini.'}[w]||'Demande à Nini, elle a un appareil.')}break}
   if(!st.light){s('paulo','Personne me voit, c’est nul !');break}
   if(w==='nini'){startPhoto();return}
   s('paulo','Tu me prends en photo ? … Ah non, t’as pas d’appareil. Nini, elle, en a un !');break;
@@ -929,6 +941,7 @@ function act(v,h,it){const w=sel,L=[];if(h.id==='amie'||w==='amie')st.amieTalk=t
  case 'mum':if(KIDS.includes(w)){s(w,'Mamabé !');s('mum','Oh mon petit pouchin !!');if(st.plate&&!st.balaiSu){s(w,'Mamabé, il est où le balai ?');s('mum','Au fond de la cuisine, mon petit pouchin !',()=>{st.balaiSu=true})}}else{s(w,['drine','polka'].includes(w)?'Mamabé ?':'Mum ?',()=>{moveMum(true)});s(w,'… Elle a disparu !')}break;
  case 'juju':s('juju',v==='parler'?'Maman ! On veut maman !':'Les Juju. Deux toutes petites blondes, rarement là où on les attend.');if(v==='parler'&&w==='polka')s('polka','Mes chéries… on pleure parce qu’on est triste, ou on est triste parce qu’on pleure ?');break;
  default:s(w,nope(w)||'Rien à faire ici.')}
+ if(h.actor&&v==='parler'&&!st.huit&&Object.keys(A).every(x=>talked.has(x)))s(h.id==='virgule'?w:h.id,'Bon, il fait froid : on rentre dans la maison ?');
  if(h.actor&&v==='parler'&&!st.panne&&st.huit){const sp=h.id==='virgule'?w:h.id;const miss=Object.keys(A).filter(x=>!talked.has(x)&&x!==w&&x!==h.id);const nm=x=>(x==='juju'?'les Juju':x==='mum'&&KIDS.includes(w)?'Mamabé':NAMES[x])+(A[x].scene==='cour'?' (dehors)':'');if(miss.length){const l=miss.slice(0,3).map(nm);s(sp,`On n’a pas encore parlé à ${l.join(', ')}${miss.length>3?'… et d’autres':''} !`)}}
  talk(L)}
 
@@ -1020,12 +1033,12 @@ function overlay(s){
   if(st.plate&&!st.balaye){for(const[x,y,c]of[[98,98,'#2c5aa0'],[106,101,'#f3f1ea'],[116,102,'#2c5aa0'],[124,99,'#7fa7d8'],[103,104,'#f3f1ea'],[128,104,'#2c5aa0'],[112,96,'#f3f1ea']])F(x,y,2,1,c)}
   if(st.balaye){F(108,100,12,4,'#2c5aa0');F(110,99,8,2,'#f3f1ea');F(109,102,3,1,'#7fa7d8');if(!st.carte){F(113,97,6,3,'#e9d9a8');F(113,98,6,1,'#b8a070')}}
   F(52,100,28,6,'#8e2b2b');F(54,99,24,2,'#a83a3a');F(52,105,28,1,'#6e1f1f')}
- if(s==='hall'){if(st.panneau){F(121,48,8,24,'#1a1410');F(122,62,6,6,'#8a5a32');F(123,64,4,1,'#c9a54a');if(!st.cadenas)F(124,65,2,2,'#b8b8b8')}else{F(121,48,8,24,'#21613f');F(122,49,6,22,'#2b744d')}}
+ if(s==='hall'){if(st.panneau){F(121,48,8,24,'#1a1410');F(122,62,6,6,'#8a5a32');F(123,64,4,1,'#c9a54a');if(!st.cadenas)F(124,65,2,2,'#b8b8b8')}}
  if(s==='tele'&&st.bucheIn){F(2,98,14,6,'#6a3a20');F(3,97,12,2,'#8a5030');F(4,99,2,2,'#c9a45a');F(10,100,2,2,'#c9a45a')}
  if(s==='cuisine'&&st.cleVolee&&!st.blini){const t=performance.now()/120;for(let i=0;i<14;i++){const y=50-((t+i*7)%30),x=24+((i*13)%22)+Math.sin(t/3+i)*2;F(x|0,y|0,2,2,'rgba(120,120,120,.55)')}}
  if(s==='cuisine'){F(114,29,9,14,'#8a8a8a');F(115,30,7,12,'#d8d8d0');for(let i=0;i<3;i++)F(116+i*2,33,1,4,st.light||!st.panne?'#2a2a2a':'#c62828');F(116,39,5,2,'#555')}
  if(s==='fond'&&st.balaiSu&&!inv.includes('balai')&&!st.balaye){for(let y=30;y<70;y++)F(125+Math.round((y-30)*.05),y,1,1,'#8a5a32');F(122,68,8,8,'#c9a45a');for(let x=122;x<130;x+=2)F(x,74,1,3,'#a8843a')}
- if(s==='tele'){F(101,64,5,6,'#f4f2ec');F(102,66,1,1,'#555');F(104,66,1,1,'#555');if(st.panne&&!st.debranche&&A.titou.scene==='tele'){sc.strokeStyle='#2a2a2a';sc.lineWidth=1;sc.beginPath();sc.moveTo(103.5,70);sc.lineTo(103.5,100);sc.lineTo(A.titou.x+5,100);sc.stroke()}if(st.vuPetite&&!st.petite){F(79,58,6,6,'#2c5aa0');F(80,59,4,4,'#f3f1ea');F(81,60,2,2,'#1f3f7a');F(81,56,1,2,'#c9a54a')}}
+ if(s==='tele'){F(101,64,5,6,'#f4f2ec');F(102,66,1,1,'#555');F(104,66,1,1,'#555');F(101,65,3,3,'#1f4a2a');F(102,66,1,1,'#2f6a3a');F(96,66,5,1,'#1f4a2a');F(95,63,1,4,'#1f4a2a');F(93,62,3,1,'#1f4a2a');for(const[x,c]of[[97,'#ff4a3a'],[99,'#ffd04a']])F(x,65,1,1,c);if(st.panne&&!st.debranche&&A.titou.scene==='tele'){sc.strokeStyle='#2a2a2a';sc.lineWidth=1;sc.beginPath();sc.moveTo(103.5,70);sc.lineTo(103.5,100);sc.lineTo(A.titou.x+5,100);sc.stroke()}if(st.vuPetite&&!st.petite){F(79,58,6,6,'#2c5aa0');F(80,59,4,4,'#f3f1ea');F(81,60,2,2,'#1f3f7a');F(81,56,1,2,'#c9a54a')}}
 }
 function frame(t){
  if(mode!=='game'){drawIntro(t);requestAnimationFrame(frame);return}
@@ -1087,7 +1100,7 @@ ROOMS.mumroom={cv:document.getElementById('n'),name:'la chambre de Mum',foot:105
 HOT.mumroom=[
  {id:'fenetreM',name:'fenêtre',r:[80,16,32,34],wx:96},
  {id:'descendre',name:'escalier (descendre)',r:[30,100,132,8],wx:96,go:['hall',80]}];
-HOT.hall.push({id:'panneau',name:'panneau vert',r:[121,48,8,24],wx:122});
+HOT.hall.push({id:'panneau',name:'boiserie verte',r:[121,48,8,24],wx:122});
 Object.assign(INAME,{devinette:'papier roulé',cle:'petite clé',blini:'blini',piles:'piles',buche:'bûche aux marrons',appareil:'appareil de Babbo'});
 Object.assign(st,{tresorTold:false,boule:false,cleVolee:false,melikSaid:false,jujuOk:false,blini:false,cle:false,piles:false,titouGone:false,horloge:false,bucheIn:false,minuit:false,panneau:false,lettres:false,cadenas:false,jujuPolka:false,reunis:false,amieQ2:0});
 const KIDS2=['romanette','loulou','paulo','melik'];
@@ -1152,7 +1165,7 @@ function act34(v,h,w,s){const id=h.id;
   if(A.virgule.scene==='mumroom'&&!st.cle){s(w,'Virgule est couchée sur la petite clé. Elle grogne si on approche.');s(w,'Il faudrait quelque chose à manger…');return true}
   return false;
  case 'panneau':
-  if(!st.panneau){s(w,'Un panneau vert sous l’escalier, à côté des toilettes.');return true}
+  if(!st.panneau){s(w,'La boiserie verte sous l’escalier, à côté des toilettes. Un des panneaux sonne creux…');return true}
   if(st.cadenas){s(w,'La boîte est ouverte. Merci, Babbo.');return true}
   if(v==='utiliser'||v==='prendre'){openCadenas();return true}
   s(w,'Le panneau est ouvert ! Derrière, une boîte avec un cadenas à quatre lettres.');return true;
@@ -1160,6 +1173,15 @@ function act34(v,h,w,s){const id=h.id;
   if(!st.panneau)return false;
   if(w==='nini'){SND.magic();flash=performance.now();st.lettres=true;s('nini','« À qui saura lire ses assiettes »… Et si je les prenais en photo au flash ?',()=>setTimeout(()=>openPaper('<p>Sur la photo, une lettre apparaît au centre de quatre assiettes :</p><div class="rebus">'+['A','M','I','E'].map(l=>`<span style="display:inline-flex;width:64px;height:64px;border-radius:50%;background:#f3f1ea;border:8px solid #2c5aa0;align-items:center;justify-content:center;font:700 28px Pixelify Sans,sans-serif;color:#1f3f7a">${l}</span>`).join('')+'</div><p class="sig">B.</p>'),600));return true}
   s(w,'Elles sont jolies, mais je ne vois rien d’écrit.');return true;
+ case 'miroir':
+  if(['nini','zou','quent','touch'].includes(w)){s(w,'Eh, je suis canon !');return true}
+  if(w==='drine'){s('drine','C’est vraiment une catastrophe ces cheveux.');return true}
+  if(w==='paulo'){s('paulo','Chuis trop beauuuu !');return true}
+  if(w==='melik'){s('melik','Hé, je me vois !');return true}
+  if(w==='romanette'){s('romanette','Miroir, mon beau miroir, dis-moi que JE suis la plus BELLE !!!');return true}
+  if(w==='loulou'||w==='titou'){s(w,'C’est drôle, je peux voir tout ce qui se passe dans le salon.');return true}
+  if(w==='polka'){s('polka','Qui suis-je ? Qui sommes-nous ?');s('polka','Sommes-nous ceux que nous croyons être, ceux que nous voulons être,');s('polka','ou ceux que les autres voudraient que l’on soit ?');return true}
+  s(w,v==='regarder'?'Un grand miroir au cadre doré, au-dessus de la cheminée.':'Je vais pas décrocher le miroir.');return true;
  case 'amie':
   if(w==='quent'){s('amie','Reste tranquille.');return true}
   if(w==='virgule'){SND.woof();s('virgule','Wouf !');s('amie','Virgule ! Elle se met tout le temps entre mes jambes.');return true}
@@ -1191,7 +1213,7 @@ function lookItem34(it){
 let flash=0;
 function startVol(){busy=null;cut={scene:'hall',end:()=>talk([[sel,'Virgule a filé avec la clé ! Mais où ?']])};A.virgule.scene='hall';A.virgule.x=A.virgule.tx=66;
  talk([['virgule','Wouf !',()=>{A.virgule.tx=84}],['narr','Virgule croit que c’est à manger, attrape la clé… et file !',()=>{A.virgule.tx=80}],['narr','… Personne ne l’a vue partir.',()=>{A.virgule.scene='mumroom';A.virgule.x=A.virgule.tx=120;st.cleVolee=true;A.juju.x=A.juju.tx=152}]])}
-function startMinuit(){busy=null;A.paulo.x=A.paulo.tx=14;cut={scene:'tele',end:()=>talk([[sel,'Minuit ! Le panneau vert sous l’escalier s’est ouvert !']])};
+function startMinuit(){busy=null;A.paulo.x=A.paulo.tx=14;cut={scene:'tele',end:()=>talk([[sel,'Minuit ! Un panneau de la boiserie verte s’est ouvert sous l’escalier !']])};
  talk([['paulo','Regardez-moi, je suis en équilibre sur la bûche !',()=>{A.paulo.hop=performance.now();SND.boing()}],['paulo','Et hop, les aiguilles sur minuit !',()=>{gMin=24*60;st.minuit=true;updLine();for(let k=0;k<12;k++)SND.bell(k*1.3,.26)},3000],
   ['narr','DONG… DONG… DONG… Douze coups.',null,9000],['narr','Dans l’entrée, sous l’escalier : clic… clic… clic…',()=>{cut.scene='hall';st.panneau=true}],['narr','Le panneau vert s’entrouvre ! Derrière, une boîte avec un cadenas à quatre lettres.'],
   ['narr','Au salon, Amie ouvre les yeux.',()=>{cut.scene='salon';window.AMIE_UP=true}],['amie','Il est quelle heure ?']])}
