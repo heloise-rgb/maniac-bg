@@ -1054,7 +1054,7 @@ function frame(t){
  if(!queue.length)st.amieTalk=false;window.AMIE_AWAKE=!!(window.AMIE_UP||st.amieTalk);
  if(!cut&&st.huit&&!st.panne&&!queue.length&&Object.keys(A).every(id=>talked.has(id)))startPanne();
  if(cut&&!cut.final&&!queue.length)endCut();
- if(!cut&&busy&&Math.abs(a.x-a.tx)<.5){const b=busy;busy=null;act(b.v==='aller'&&!b.h.go&&!b.it?((b.h.actor&&!st.panne)||(b.h.id==='amie'&&(KIDS.includes(sel)||sel==='virgule'||sel==='quent'))?'parler':'regarder'):b.v,b.h,b.it)}
+ if(!cut&&busy&&Math.abs(a.x-a.tx)<.5){const b=busy;busy=null;act(b.v==='aller'&&!b.h.go&&!b.it?((b.h.actor&&!st.panne)||(b.h.id==='amie')?'parler':'regarder'):b.v,b.h,b.it)}
  if(queue.length&&t>qt)next();
  const sn=viewRoom();if(!cut)for(const id in A)if(A[id].scene===sn)seen.add(id);sc.clearRect(0,0,192,108);sc.drawImage(ROOMS[sn].cv,0,0);overlay(sn);
  const ids=Object.keys(A).filter(id=>A[id].scene===sn).sort((p,q)=>(A[p].foot||FOOT(sn))-(A[q].foot||FOOT(sn))||((p===sel)-(q===sel)));
@@ -1186,6 +1186,7 @@ function act34(v,h,w,s){const id=h.id;
   if(w==='quent'){s('amie','Reste tranquille.');return true}
   if(w==='virgule'){SND.woof();s('virgule','Wouf !');s('amie','Virgule ! Elle se met tout le temps entre mes jambes.');return true}
   if(v==='parler'&&KIDS.includes(w)){s('amie','Donne-moi un chocolat puisqu’ils sont là.');return true}
+  if(!st.minuit&&w!=='amie'){const H=Math.floor(gMin/60),M=Math.floor(gMin%60);s('amie','Il est quelle heure ?');s(w,`${H} h ${String(M).padStart(2,'0')}, Amie.`);s('amie','Ah, très bien, je vais juste fermer les yeux cinq minutes.');return true}
   if(!st.minuit)return false;
   st.amieQ2++;s('amie','Il est quelle heure ?');s(w,'Minuit, Amie.');s('amie','Il est quelle heure ?');s(w,'Minuit !');s('amie','… Il est quelle heure ?');return true;
  case 'mum':
